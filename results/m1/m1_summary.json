@@ -1,0 +1,151 @@
+{
+  "dataset": {
+    "name": "Kang et al. 2018, GSE96583 batch 2",
+    "citation": "Kang HM et al. Multiplexed droplet single-cell RNA-sequencing using natural genetic variation. Nat Biotechnol 36, 89-94 (2018). doi:10.1038/nbt.4042",
+    "n_cells_in_matrices": 29065,
+    "n_metadata_rows": 29065,
+    "n_barcodes_repaired": 313
+  },
+  "n_cells_with_author_metadata": 29065,
+  "n_genes": 35635,
+  "n_donors": 8,
+  "n_samples": 16,
+  "cells_per_condition": {
+    "ctrl": 14619,
+    "stim": 14446
+  },
+  "qc_flags": {
+    "outlier_counts": 115,
+    "outlier_genes": 367,
+    "outlier_mt": 0,
+    "low_quality": 397
+  },
+  "mito": {
+    "n_mt_genes": 13,
+    "total_mt_counts": 0.0,
+    "frac_cells_with_any_mt_count": 0.0,
+    "informative": false
+  },
+  "removed_by_reason_overlapping": {
+    "low_quality": 397,
+    "demux_doublet_or_ambiguous": 4386,
+    "scrublet_doublet": 1193
+  },
+  "n_cells_after_filtering": 24119,
+  "n_genes_after_filtering": 15617,
+  "doublet_benchmark": {
+    "all": {
+      "n": 27848,
+      "prevalence": 0.11379632289571961,
+      "auroc": 0.8598689597914662,
+      "auprc": 0.5350790938466085,
+      "called_rate": 0.04079287561045677,
+      "precision": 0.6892605633802817,
+      "recall": 0.24708109813821394,
+      "f1": 0.3637630662020906,
+      "tp": 783,
+      "fp": 353,
+      "fn": 2386
+    },
+    "ctrl": {
+      "n": 13913,
+      "prevalence": 0.1148566089269029,
+      "auroc": 0.8724261244135356,
+      "auprc": 0.5713875894695502,
+      "called_rate": 0.08165025515704737,
+      "precision": 0.6892605633802817,
+      "recall": 0.4899874843554443,
+      "f1": 0.5727871250914411,
+      "tp": 783,
+      "fp": 353,
+      "fn": 815
+    },
+    "stim": {
+      "n": 13935,
+      "prevalence": 0.11273771080014353,
+      "auroc": 0.8460993611769122,
+      "auprc": 0.4960768464095417,
+      "called_rate": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1571
+    },
+    "fixed_rate_operating_point": {
+      "rate": 0.1,
+      "all": {
+        "called_rate": 0.09681126113185866,
+        "precision": 0.6094213649851632,
+        "recall": 0.5184600820448091,
+        "f1": 0.5602728047740836
+      },
+      "ctrl": {
+        "called_rate": 0.0971034284482139,
+        "precision": 0.6439674315321984,
+        "recall": 0.5444305381727159,
+        "f1": 0.590030518819939
+      },
+      "stim": {
+        "called_rate": 0.09651955507714388,
+        "precision": 0.5747211895910781,
+        "recall": 0.49204328453214513,
+        "f1": 0.5301783264746228
+      }
+    },
+    "scrublet_auto_threshold_min_called_score_per_lane": {
+      "ctrl": 0.2774869109947644
+    },
+    "qc_high_count_rule_as_doublet_caller": {
+      "recall": 0.018933417481855473,
+      "called_rate": 0.0040577420281528295
+    },
+    "expected_same_donor_doublet_fraction": {
+      "ctrl": 0.1568029442323736,
+      "stim": 0.15048419132742694
+    }
+  },
+  "clustering_agreement": {
+    "ari_leiden_vs_author": 0.500461170663364,
+    "nmi_leiden_vs_author": 0.6611062405999967,
+    "n_leiden_clusters": 15,
+    "frac_cells_in_condition_pure_clusters": 0.973091753389444
+  },
+  "config": {
+    "seed": 0,
+    "paths": {
+      "raw_dir": "C:\\Users\\Fahim\\AppData\\Local/GITHERO/data/pseudobulk-atlas/raw",
+      "cache_dir": "C:\\Users\\Fahim\\AppData\\Local/GITHERO/cache/pseudobulk-atlas",
+      "results_dir": "results/m1"
+    },
+    "qc": {
+      "groupby": "sample",
+      "nmads_counts": 5.0,
+      "nmads_genes": 5.0,
+      "nmads_mt": 3.0,
+      "max_pct_mt": 20.0,
+      "min_genes": 200,
+      "min_cells_per_gene": 3
+    },
+    "doublets": {
+      "batch_key": "condition",
+      "expected_rate": 0.1,
+      "n_prin_comps": 30
+    },
+    "embedding": {
+      "n_top_genes": 2000,
+      "hvg_batch_key": "condition",
+      "n_pcs": 30,
+      "n_neighbors": 15,
+      "leiden_resolution": 0.8
+    }
+  },
+  "versions": {
+    "python": "3.13.7",
+    "scanpy": "1.13.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "runtime_s": 85.4
+}

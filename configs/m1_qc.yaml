@@ -1,0 +1,24 @@
+# M1: load, QC, doublet benchmark, normalization and embedding for Kang et al. 2018 (GSE96583 batch 2)
+seed: 0
+paths:
+  raw_dir: ${LOCALAPPDATA}/GITHERO/data/pseudobulk-atlas/raw
+  cache_dir: ${LOCALAPPDATA}/GITHERO/cache/pseudobulk-atlas
+  results_dir: results/m1
+qc:
+  groupby: sample          # MAD thresholds computed within each donor x condition
+  nmads_counts: 5.0
+  nmads_genes: 5.0
+  nmads_mt: 3.0
+  max_pct_mt: 20.0
+  min_genes: 200
+  min_cells_per_gene: 3
+doublets:
+  batch_key: condition     # one 10x run per condition; simulate doublets within each run
+  expected_rate: 0.10      # ~1,200 cells/donor x 8 donors per lane; demuxlet itself reports ~11%
+  n_prin_comps: 30
+embedding:
+  n_top_genes: 2000
+  hvg_batch_key: condition  # per-lane; per-sample (~500-cell) batches make the seurat_v3 loess singular
+  n_pcs: 30
+  n_neighbors: 15
+  leiden_resolution: 0.8

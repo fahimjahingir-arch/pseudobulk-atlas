@@ -1,0 +1,9 @@
+author_cell_type,n_demux_doublets,recall_auto_threshold,recall_fixed_rate
+B cells,236,0.3093,0.5169
+CD14+ Monocytes,894,0.3311,0.5515
+CD4 T cells,983,0.1099,0.3652
+CD8 T cells,457,0.3326,0.6958
+Dendritic cells,33,0.0606,0.2727
+FCGR3A+ Monocytes,273,0.3443,0.641
+Megakaryocytes,39,0.0256,0.0769
+NK cells,254,0.2244,0.6457
