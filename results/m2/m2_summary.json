@@ -1,0 +1,144 @@
+{
+  "n_cells": 24119,
+  "batch_key": "condition",
+  "label_key": "author_cell_type",
+  "isg_genes_used": [
+    "ISG15",
+    "IFI6",
+    "IFIT1",
+    "IFIT2",
+    "IFIT3",
+    "MX1",
+    "OAS1",
+    "IFITM3",
+    "LY6E",
+    "RSAD2",
+    "ISG20",
+    "IFI44L"
+  ],
+  "runs": {
+    "none": {
+      "method": "none",
+      "output": "embedding",
+      "seconds": 8.508760100230575
+    },
+    "harmony": {
+      "method": "harmony",
+      "output": "embedding",
+      "seconds": 3.7065506000071764
+    },
+    "bbknn": {
+      "method": "bbknn",
+      "output": "graph",
+      "seconds": 0.5127797001041472
+    },
+    "scvi": {
+      "method": "scvi",
+      "output": "embedding",
+      "seconds": 178.17170419963077,
+      "epochs": 60,
+      "final_elbo_train": 278.7596435546875,
+      "final_elbo_validation": null
+    }
+  },
+  "ari_clusters_vs_unintegrated_clusters": {
+    "none": 1.0,
+    "harmony": 0.5615598147960613,
+    "bbknn": 0.5710704222129709,
+    "scvi": 0.48090347396115446
+  },
+  "metrics": [
+    {
+      "method": "none",
+      "batch_asw": 0.7225,
+      "ilisi": 0.0,
+      "graph_connectivity": 0.9133,
+      "celltype_asw": 0.57,
+      "clisi": 1.0,
+      "nmi": 0.6597,
+      "ari": 0.5002,
+      "batch_correction": 0.5452,
+      "bio_conservation": 0.6824,
+      "overall": 0.6276,
+      "leiden_resolution": 0.6,
+      "n_clusters": 14,
+      "nmi_clusters_vs_condition": 0.4204,
+      "frac_cells_in_condition_pure_clusters": 0.9737,
+      "isg_raw_auroc": 0.9948,
+      "isg_smoothed_auroc": 0.9946,
+      "seconds": 8.5088
+    },
+    {
+      "method": "harmony",
+      "batch_asw": 0.9455,
+      "ilisi": 0.7928,
+      "graph_connectivity": 0.9199,
+      "celltype_asw": 0.5968,
+      "clisi": 1.0,
+      "nmi": 0.794,
+      "ari": 0.8223,
+      "batch_correction": 0.8861,
+      "bio_conservation": 0.8033,
+      "overall": 0.8364,
+      "leiden_resolution": 0.2,
+      "n_clusters": 7,
+      "nmi_clusters_vs_condition": 0.0003,
+      "frac_cells_in_condition_pure_clusters": 0.0,
+      "isg_raw_auroc": 0.9948,
+      "isg_smoothed_auroc": 0.7417,
+      "seconds": 3.7066
+    },
+    {
+      "method": "bbknn",
+      "batch_asw": NaN,
+      "ilisi": 0.1145,
+      "graph_connectivity": 0.9407,
+      "celltype_asw": NaN,
+      "clisi": 1.0,
+      "nmi": 0.7569,
+      "ari": 0.7993,
+      "batch_correction": 0.5276,
+      "bio_conservation": 0.8521,
+      "overall": 0.7223,
+      "leiden_resolution": 0.2,
+      "n_clusters": 7,
+      "nmi_clusters_vs_condition": 0.1233,
+      "frac_cells_in_condition_pure_clusters": 0.1264,
+      "isg_raw_auroc": 0.9948,
+      "isg_smoothed_auroc": 0.9833,
+      "seconds": 0.5128
+    },
+    {
+      "method": "scvi",
+      "batch_asw": 0.8677,
+      "ilisi": 0.053,
+      "graph_connectivity": 0.962,
+      "celltype_asw": 0.5853,
+      "clisi": 1.0,
+      "nmi": 0.7904,
+      "ari": 0.8156,
+      "batch_correction": 0.6276,
+      "bio_conservation": 0.7978,
+      "overall": 0.7297,
+      "leiden_resolution": 0.2,
+      "n_clusters": 6,
+      "nmi_clusters_vs_condition": 0.0004,
+      "frac_cells_in_condition_pure_clusters": 0.0,
+      "isg_raw_auroc": 0.9948,
+      "isg_smoothed_auroc": 0.9656,
+      "seconds": 178.1717
+    }
+  ],
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "scanpy": "1.13.0",
+    "anndata": "0.14.0",
+    "harmonypy": "0.2.0",
+    "scvi-tools": "1.5.2",
+    "torch": "2.15.0",
+    "umap-learn": "0.6.0",
+    "scikit-learn": "1.9.1"
+  },
+  "runtime_seconds": 329.7
+}

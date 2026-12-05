@@ -1,0 +1,5 @@
+method,batch_asw,ilisi,graph_connectivity,celltype_asw,clisi,nmi,ari,batch_correction,bio_conservation,overall,leiden_resolution,n_clusters,nmi_clusters_vs_condition,frac_cells_in_condition_pure_clusters,isg_raw_auroc,isg_smoothed_auroc,metric_seconds,seconds
+none,0.7225,0.0,0.9133,0.57,1.0,0.6597,0.5002,0.5452,0.6824,0.6276,0.6,14,0.4204,0.9737,0.9948,0.9946,18.9834,8.5088
+harmony,0.9455,0.7928,0.9199,0.5968,1.0,0.794,0.8223,0.8861,0.8033,0.8364,0.2,7,0.0003,0.0,0.9948,0.7417,20.1775,3.7066
+bbknn,,0.1145,0.9407,,1.0,0.7569,0.7993,0.5276,0.8521,0.7223,0.2,7,0.1233,0.1264,0.9948,0.9833,7.2,0.5128
+scvi,0.8677,0.053,0.962,0.5853,1.0,0.7904,0.8156,0.6276,0.7978,0.7297,0.2,6,0.0004,0.0,0.9948,0.9656,18.4599,178.1717

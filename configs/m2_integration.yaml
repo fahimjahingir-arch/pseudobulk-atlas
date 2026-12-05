@@ -1,0 +1,27 @@
+# M2: integration benchmark on the M1-cleaned Kang 2018 cells.
+# NOTE: the only technical batch here is the 10x lane, and lane == condition (ctrl / IFN-beta).
+# Every "batch removal" score therefore also rewards erasing the stimulation response.
+seed: 0
+paths:
+  clean_h5ad: ${LOCALAPPDATA}/GITHERO/cache/pseudobulk-atlas/kang2018_m1_clean.h5ad
+  cache_dir: ${LOCALAPPDATA}/GITHERO/cache/pseudobulk-atlas
+  results_dir: results/m2
+batch_key: condition
+label_key: author_cell_type
+n_pcs: 30
+n_neighbors: 16            # embedding methods; BBKNN uses 8 per batch x 2 batches = 16
+methods:
+  none: {}
+  harmony:
+    theta: 2.0
+    max_iter: 20
+  bbknn:
+    neighbors_within_batch: 8
+  scvi:
+    n_latent: 10
+    n_hidden: 128
+    n_layers: 1
+    max_epochs: 60         # CPU budget; ELBO history saved to check it has flattened
+leiden_resolutions: [0.2, 0.4, 0.6, 0.8, 1.0, 1.2]
+# canonical type-I interferon-stimulated genes (fixed list, not derived from this data's DE)
+isg_genes: [ISG15, IFI6, IFIT1, IFIT2, IFIT3, MX1, OAS1, IFITM3, LY6E, RSAD2, ISG20, IFI44L]

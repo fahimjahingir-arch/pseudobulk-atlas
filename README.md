@@ -7,7 +7,7 @@ independent samples.
 
 > Research/education project. Not for clinical use.
 
-**Status:** M1 (load, QC, doublets, embedding) done. Integration benchmark, annotation,
+**Status:** M1 (load, QC, doublets, embedding) and M2 (integration benchmark) done. Annotation,
 pseudobulk DE and pathway analysis are next (see Roadmap).
 
 ## Data
@@ -59,11 +59,62 @@ Findings so far:
 ![Doublets](results/m1/doublet_benchmark.png)
 ![UMAP](results/m1/umap_overview.png)
 
+## M2 results: integration benchmark (from `results/m2/`)
+Four ways to build the cell graph on the 24,119 QC-passed cells, all with the 10x lane as the
+batch: **none** (PCA kNN), **Harmony** (harmonypy 0.2), **BBKNN** (re-implemented, 8 neighbours
+per lane) and **scVI** (10-d latent, 60 CPU epochs, ~3 min). Every method is scored on its kNN
+graph (16 neighbours) with scIB-style metrics (Luecken *et al.* 2022, *Nat Methods*); ASW needs an
+embedding, so BBKNN has none.
+
+| method | batch ASW | iLISI | graph conn. | cell-type ASW | NMI | ARI | batch score | bio score | scIB overall | ISG AUROC after graph smoothing |
+|---|---|---|---|---|---|---|---|---|---|---|
+| none | 0.722 | 0.000 | 0.913 | 0.570 | 0.660 | 0.500 | 0.545 | 0.682 | 0.628 | 0.995 |
+| Harmony | 0.945 | 0.793 | 0.920 | 0.597 | 0.794 | 0.822 | 0.886 | 0.803 | **0.836** | **0.742** |
+| BBKNN | n/a | 0.115 | 0.941 | n/a | 0.757 | 0.799 | 0.528 | 0.852 | 0.722 | 0.983 |
+| scVI | 0.868 | 0.053 | 0.962 | 0.585 | 0.790 | 0.816 | 0.628 | 0.798 | 0.730 | 0.966 |
+
+**The catch: in this dataset the lane *is* the biology.** Each condition was run on its own lane,
+so "batch" and "IFN-β stimulation" are the same variable. A high batch-removal score means the
+method erased the stimulation response. Standard scIB scoring would crown Harmony, which here is
+the method that destroys the most signal. The last column measures this directly: a canonical
+interferon-stimulated-gene (ISG) score separates stim from ctrl cells almost perfectly
+(AUROC 0.995 within each cell type). After averaging the score over each cell's graph neighbours,
+which is what clustering, smoothing and imputation effectively do, Harmony's graph has pulled it down
+to 0.742, while BBKNN (0.983) and scVI (0.966) keep it.
+
+Findings:
+1. **All three methods fix the global problem.** Without integration 97.3% of cells sit in clusters
+   that are ≥95% one condition. With any method, the NMI-best Leiden clusters follow cell type
+   (ARI 0.80–0.82 vs author labels, up from 0.50) and barely track condition (NMI with condition
+   0.000 Harmony, 0.123 BBKNN, 0.000 scVI, vs 0.420 unintegrated).
+2. **They differ locally.** Harmony mixes conditions inside every cell type (median scaled iLISI
+   0.79). scVI and BBKNN align cell types across lanes but keep stim and ctrl cells as separate
+   neighbourhoods within each type (iLISI 0.05 and 0.12). The UMAP grid shows this: scVI and BBKNN
+   put the two conditions side by side inside one cell-type island.
+3. **Global and local metrics disagree.** scVI's clusters ignore condition, yet its neighbourhoods
+   don't mix. Reporting only cluster-level scores (NMI/ARI) or only neighbour-level scores
+   (iLISI) would give opposite conclusions about scVI.
+4. **Mixing depends on cell type.** Harmony mixes CD14+ monocytes least (iLISI 0.60, vs 0.82–0.86
+   for T, B and NK cells), consistent with monocytes having the strongest IFN-β response
+   (`results/m2/ilisi_by_celltype.csv`).
+5. **Practical choice for this project:** cell-type annotation (M3) can use an integrated graph to
+   match cell types across conditions. Differential expression (M4) must use the **uncorrected
+   counts** with condition in the model. No corrected embedding is used for DE.
+
+Caveats: cLISI saturates at 1.000 for every method (median 8-class LISI ≈ 1), so it does not
+discriminate here. The NMI-optimal Leiden resolution was 0.2, the lowest value in the grid, for
+all three integrated graphs. LISI uses row-normalized connectivities, not scIB's
+perplexity-calibrated weights. scVI was trained for a fixed 60 epochs: the train ELBO is still
+falling slowly (`results/m2/scvi_elbo.png`). One seed only.
+
+![Trade-off](results/m2/tradeoff.png)
+![UMAP grid](results/m2/umap_grid.png)
+
 ## Layout
 ```
 configs/        YAML configs (one per milestone)
-scripts/        pipeline entry points (run_m1.py)
-src/pbatlas/    io (GEO download + loader), qc, preprocess, config
+scripts/        pipeline entry points (run_m1.py, run_m2.py)
+src/pbatlas/    io (GEO download + loader), qc, preprocess, integrate, metrics, config
 tests/          pytest unit tests on synthetic data (no download needed)
 results/        metrics (JSON/CSV) and figures produced by the scripts
 ```
@@ -78,6 +129,7 @@ py -3 -m venv .venv
 .venv\Scripts\pip install -e .
 .venv\Scripts\python -m pytest
 .venv\Scripts\python scripts\run_m1.py --config configs\m1_qc.yaml
+.venv\Scripts\python scripts\run_m2.py --config configs\m2_integration.yaml
 ```
 macOS/Linux:
 ```bash
@@ -85,12 +137,16 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e .
 .venv/bin/python -m pytest
 LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/run_m1.py --config configs/m1_qc.yaml
+LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/run_m2.py --config configs/m2_integration.yaml
 ```
-M1 takes about 90 s on a laptop CPU (download aside).
+Install the CPU build of torch before `requirements.txt`
+(`pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`).
+M1 takes about 90 s and M2 about 5.5 min on a laptop CPU (download aside).
+`run_m2.py --subsample 2000` gives a 1-minute smoke test.
 
 ## Roadmap
 - [x] **M1** load, QC (MAD), Scrublet benchmarked against demuxlet, HVG/PCA/UMAP/Leiden
-- [ ] **M2** integration benchmark: none vs Harmony vs BBKNN vs scVI with scIB-style metrics
+- [x] **M2** integration benchmark: none vs Harmony vs BBKNN vs scVI with scIB-style metrics
 - [ ] **M3** annotation: markers vs CellTypist; confusion and unassigned fraction
 - [ ] **M4** per-cell Wilcoxon vs pseudobulk DESeq2; donor-permutation null for false positives
 - [ ] **M5** pathway enrichment, REPORT.md
