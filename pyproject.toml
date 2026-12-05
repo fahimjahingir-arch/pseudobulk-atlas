@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pbatlas"
+version = "0.1.0"
+description = "Multi-donor PBMC scRNA-seq: QC, integration benchmarking and pseudobulk differential expression"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "fahimjahingir-arch" }]
+requires-python = ">=3.11"
+dependencies = [
+  "scanpy>=1.10",
+  "anndata>=0.10",
+  "numpy",
+  "pandas",
+  "scipy",
+  "scikit-learn",
+  "scikit-image",  # Scrublet automatic threshold
+  "scikit-misc",   # seurat_v3 HVG loess
+  "matplotlib",
+  "pyyaml",
+  "igraph",
+  "leidenalg",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

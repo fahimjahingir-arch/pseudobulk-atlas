@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+# data and large artifacts live outside the repo (see README)
+data/
+*.h5ad
+*.mtx
+*.mtx.gz
+*.loom
+.ipynb_checkpoints/
+.DS_Store
