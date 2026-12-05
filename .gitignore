@@ -12,3 +12,4 @@ data/
 *.loom
 .ipynb_checkpoints/
 .DS_Store
+lightning_logs/
