@@ -183,6 +183,7 @@ py -3 -m venv .venv
 .venv\Scripts\python -m pytest
 .venv\Scripts\python scripts\run_m1.py --config configs\m1_qc.yaml
 .venv\Scripts\python scripts\run_m2.py --config configs\m2_integration.yaml
+.venv\Scripts\python scripts\run_m3.py --config configs\m3_annotation.yaml
 ```
 macOS/Linux:
 ```bash
