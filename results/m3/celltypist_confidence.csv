@@ -1,0 +1,9 @@
+author_cell_type,median_ctrl,median_stim,frac_low_ctrl,frac_low_stim
+B cells,0.7048,0.4052,0.3214,0.604
+CD14+ Monocytes,0.4566,0.8451,0.5521,0.1607
+CD4 T cells,0.6118,0.7577,0.4159,0.2749
+CD8 T cells,0.4639,0.5247,0.5417,0.4675
+Dendritic cells,0.3247,0.5664,0.6897,0.4679
+FCGR3A+ Monocytes,0.5575,0.9355,0.4613,0.1237
+Megakaryocytes,0.4103,0.523,0.5495,0.4867
+NK cells,0.7726,0.7552,0.2733,0.2937

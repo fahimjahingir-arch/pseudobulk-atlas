@@ -1,0 +1,21 @@
+# M3: marker-based vs CellTypist annotation, per cell and with cluster majority voting.
+# Reference labels are the authors' (Kang et al. 2018) cluster-level labels: a sensible
+# reference, not ground truth.
+seed: 0
+paths:
+  clean_h5ad: ${LOCALAPPDATA}/GITHERO/cache/pseudobulk-atlas/kang2018_m1_clean.h5ad
+  cache_dir: ${LOCALAPPDATA}/GITHERO/cache/pseudobulk-atlas
+  celltypist_dir: ${LOCALAPPDATA}/GITHERO/cache/celltypist
+  results_dir: results/m3
+label_key: author_cell_type
+condition_key: condition
+markers:
+  min_score: 0.0
+  min_margin: 0.1
+celltypist:
+  model: Immune_All_Low.pkl
+  low_confidence: 0.5        # report the fraction of cells under this max probability
+voting:
+  graphs: [none, harmony, scvi]   # embeddings: X_pca from M1, X_harmony / X_scvi cached by M2
+  n_neighbors: 16
+  leiden_resolution: 2.0          # over-cluster so voting can't merge distinct types

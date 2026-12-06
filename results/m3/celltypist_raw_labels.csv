@@ -1,0 +1,110 @@
+author,condition,celltypist_label,frac
+B cells,ctrl,B cells,0.8142
+B cells,ctrl,Regulatory T cells,0.0335
+B cells,ctrl,Memory B cells,0.0295
+B cells,ctrl,Age-associated B cells,0.0287
+B cells,ctrl,T(agonist),0.0247
+B cells,ctrl,Tcm/Naive cytotoxic T cells,0.0215
+B cells,stim,B cells,0.4096
+B cells,stim,Regulatory T cells,0.1912
+B cells,stim,Naive B cells,0.0709
+B cells,stim,Tcm/Naive cytotoxic T cells,0.0701
+B cells,stim,Memory B cells,0.0566
+B cells,stim,Age-associated B cells,0.047
+B cells,stim,NK cells,0.039
+B cells,stim,Follicular B cells,0.0311
+CD14+ Monocytes,ctrl,Intermediate macrophages,0.5141
+CD14+ Monocytes,ctrl,Classical monocytes,0.1857
+CD14+ Monocytes,ctrl,Myelocytes,0.0765
+CD14+ Monocytes,ctrl,Macrophages,0.0689
+CD14+ Monocytes,ctrl,Monocytes,0.0361
+CD14+ Monocytes,ctrl,Alveolar macrophages,0.0358
+CD14+ Monocytes,ctrl,Non-classical monocytes,0.0263
+CD14+ Monocytes,stim,Intermediate macrophages,0.7046
+CD14+ Monocytes,stim,Non-classical monocytes,0.2271
+CD4 T cells,ctrl,Tcm/Naive helper T cells,0.45
+CD4 T cells,ctrl,Tcm/Naive cytotoxic T cells,0.2137
+CD4 T cells,ctrl,Tem/Effector helper T cells,0.1037
+CD4 T cells,ctrl,Regulatory T cells,0.0957
+CD4 T cells,ctrl,Type 1 helper T cells,0.0206
+CD4 T cells,stim,Tcm/Naive helper T cells,0.5197
+CD4 T cells,stim,Regulatory T cells,0.138
+CD4 T cells,stim,Tcm/Naive cytotoxic T cells,0.1227
+CD4 T cells,stim,Tem/Effector helper T cells,0.1183
+CD4 T cells,stim,Tem/Trm cytotoxic T cells,0.0224
+CD8 T cells,ctrl,NK cells,0.3052
+CD8 T cells,ctrl,Tem/Trm cytotoxic T cells,0.2432
+CD8 T cells,ctrl,Tem/Temra cytotoxic T cells,0.0988
+CD8 T cells,ctrl,Trm cytotoxic T cells,0.0843
+CD8 T cells,ctrl,Tcm/Naive cytotoxic T cells,0.0484
+CD8 T cells,ctrl,Type 1 helper T cells,0.0388
+CD8 T cells,ctrl,Regulatory T cells,0.0349
+CD8 T cells,ctrl,Myelocytes,0.032
+CD8 T cells,ctrl,NKT cells,0.0213
+CD8 T cells,stim,Tem/Trm cytotoxic T cells,0.2757
+CD8 T cells,stim,NK cells,0.2725
+CD8 T cells,stim,Tem/Temra cytotoxic T cells,0.1373
+CD8 T cells,stim,Regulatory T cells,0.0901
+CD8 T cells,stim,Trm cytotoxic T cells,0.0535
+CD8 T cells,stim,Type 1 helper T cells,0.0472
+CD8 T cells,stim,Tcm/Naive cytotoxic T cells,0.0241
+CD8 T cells,stim,Tcm/Naive helper T cells,0.021
+Dendritic cells,ctrl,DC2,0.3793
+Dendritic cells,ctrl,DC,0.1839
+Dendritic cells,ctrl,pDC,0.0805
+Dendritic cells,ctrl,Intermediate macrophages,0.0747
+Dendritic cells,ctrl,DC1,0.0632
+Dendritic cells,ctrl,B cells,0.0632
+Dendritic cells,ctrl,Macrophages,0.0345
+Dendritic cells,ctrl,Regulatory T cells,0.0287
+Dendritic cells,ctrl,T(agonist),0.023
+Dendritic cells,stim,DC2,0.3257
+Dendritic cells,stim,pDC,0.2523
+Dendritic cells,stim,Intermediate macrophages,0.1422
+Dendritic cells,stim,B cells,0.0505
+Dendritic cells,stim,Regulatory T cells,0.0505
+Dendritic cells,stim,DC1,0.0321
+FCGR3A+ Monocytes,ctrl,Non-classical monocytes,0.6336
+FCGR3A+ Monocytes,ctrl,Intermediate macrophages,0.1606
+FCGR3A+ Monocytes,ctrl,Myelocytes,0.0453
+FCGR3A+ Monocytes,ctrl,Classical monocytes,0.038
+FCGR3A+ Monocytes,ctrl,Macrophages,0.0365
+FCGR3A+ Monocytes,ctrl,Monocytes,0.0204
+FCGR3A+ Monocytes,stim,Non-classical monocytes,0.682
+FCGR3A+ Monocytes,stim,Intermediate macrophages,0.2226
+FCGR3A+ Monocytes,stim,Regulatory T cells,0.0212
+Megakaryocytes,ctrl,Tcm/Naive helper T cells,0.1538
+Megakaryocytes,ctrl,Megakaryocytes/platelets,0.1429
+Megakaryocytes,ctrl,Tcm/Naive cytotoxic T cells,0.1209
+Megakaryocytes,ctrl,B cells,0.0769
+Megakaryocytes,ctrl,Intermediate macrophages,0.0659
+Megakaryocytes,ctrl,Classical monocytes,0.0549
+Megakaryocytes,ctrl,Type 1 helper T cells,0.044
+Megakaryocytes,ctrl,Myelocytes,0.044
+Megakaryocytes,ctrl,NK cells,0.033
+Megakaryocytes,ctrl,ILC,0.033
+Megakaryocytes,ctrl,Tem/Effector helper T cells,0.022
+Megakaryocytes,ctrl,Macrophages,0.022
+Megakaryocytes,ctrl,T(agonist),0.022
+Megakaryocytes,ctrl,Age-associated B cells,0.022
+Megakaryocytes,ctrl,Regulatory T cells,0.022
+Megakaryocytes,ctrl,Trm cytotoxic T cells,0.022
+Megakaryocytes,ctrl,Memory B cells,0.022
+Megakaryocytes,stim,Tcm/Naive helper T cells,0.2832
+Megakaryocytes,stim,Regulatory T cells,0.1239
+Megakaryocytes,stim,Megakaryocytes/platelets,0.1062
+Megakaryocytes,stim,NK cells,0.0619
+Megakaryocytes,stim,Intermediate macrophages,0.0619
+Megakaryocytes,stim,B cells,0.0442
+Megakaryocytes,stim,Tcm/Naive cytotoxic T cells,0.0442
+Megakaryocytes,stim,CD16+ NK cells,0.0354
+Megakaryocytes,stim,Tem/Trm cytotoxic T cells,0.0354
+Megakaryocytes,stim,Tem/Effector helper T cells,0.0265
+NK cells,ctrl,CD16+ NK cells,0.6513
+NK cells,ctrl,NK cells,0.2261
+NK cells,ctrl,CD16- NK cells,0.036
+NK cells,stim,CD16+ NK cells,0.5818
+NK cells,stim,NK cells,0.2398
+NK cells,stim,Tem/Temra cytotoxic T cells,0.0381
+NK cells,stim,CD16- NK cells,0.0344
+NK cells,stim,Regulatory T cells,0.0232

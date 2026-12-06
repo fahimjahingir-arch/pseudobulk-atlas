@@ -1,0 +1,9 @@
+author_cell_type,marker/cell ctrl,marker/cell stim,celltypist/cell ctrl,celltypist/cell stim
+B cells,0.8437,0.6064,0.8987,0.6311
+CD14+ Monocytes,0.895,0.6312,0.2226,0.0054
+CD4 T cells,0.6152,0.6641,0.6847,0.8021
+CD8 T cells,0.3944,0.2956,0.4913,0.5094
+Dendritic cells,0.2069,0.0734,0.7126,0.6239
+FCGR3A+ Monocytes,0.7401,0.7821,0.6336,0.682
+Megakaryocytes,0.7363,0.8407,0.1429,0.1062
+NK cells,0.9843,0.9796,0.9156,0.8587

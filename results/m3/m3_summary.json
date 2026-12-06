@@ -1,0 +1,363 @@
+{
+  "n_cells": 24119,
+  "reference": "author_cell_type (Kang et al. 2018 cluster labels; a reference, not ground truth)",
+  "marker_sets": {
+    "B cells": [
+      "MS4A1",
+      "CD79A",
+      "CD79B",
+      "CD19"
+    ],
+    "CD4 T cells": [
+      "CD3E",
+      "IL7R",
+      "CCR7",
+      "CD4"
+    ],
+    "CD8 T cells": [
+      "CD3D",
+      "CD8A",
+      "CD8B"
+    ],
+    "NK cells": [
+      "GNLY",
+      "NKG7",
+      "KLRF1",
+      "PRF1"
+    ],
+    "CD14+ Monocytes": [
+      "CD14",
+      "LYZ",
+      "S100A8",
+      "S100A9"
+    ],
+    "FCGR3A+ Monocytes": [
+      "FCGR3A",
+      "MS4A7",
+      "CDKN1C",
+      "RHOC"
+    ],
+    "Dendritic cells": [
+      "FCER1A",
+      "CLEC10A",
+      "CD1C"
+    ],
+    "Megakaryocytes": [
+      "PPBP",
+      "PF4",
+      "GP9",
+      "ITGA2B"
+    ]
+  },
+  "n_clusters_per_graph": {
+    "none": 22,
+    "harmony": 19,
+    "scvi": 25
+  },
+  "metrics": [
+    {
+      "method": "marker/cell",
+      "condition": "all",
+      "n": 24119,
+      "accuracy": 0.6803,
+      "macro_f1": 0.6139,
+      "frac_unassigned_or_other": 0.1227,
+      "accuracy_on_placed": 0.7754
+    },
+    {
+      "method": "marker/cell",
+      "condition": "ctrl",
+      "n": 11862,
+      "accuracy": 0.7119,
+      "macro_f1": 0.6534,
+      "frac_unassigned_or_other": 0.1086,
+      "accuracy_on_placed": 0.7987
+    },
+    {
+      "method": "marker/cell",
+      "condition": "stim",
+      "n": 12257,
+      "accuracy": 0.6496,
+      "macro_f1": 0.5738,
+      "frac_unassigned_or_other": 0.1364,
+      "accuracy_on_placed": 0.7522
+    },
+    {
+      "method": "celltypist/cell",
+      "condition": "all",
+      "n": 24119,
+      "accuracy": 0.5899,
+      "macro_f1": 0.5663,
+      "frac_unassigned_or_other": 0.1988,
+      "accuracy_on_placed": 0.7363
+    },
+    {
+      "method": "celltypist/cell",
+      "condition": "ctrl",
+      "n": 11862,
+      "accuracy": 0.5987,
+      "macro_f1": 0.6053,
+      "frac_unassigned_or_other": 0.2076,
+      "accuracy_on_placed": 0.7555
+    },
+    {
+      "method": "celltypist/cell",
+      "condition": "stim",
+      "n": 12257,
+      "accuracy": 0.5815,
+      "macro_f1": 0.5267,
+      "frac_unassigned_or_other": 0.1903,
+      "accuracy_on_placed": 0.7182
+    },
+    {
+      "method": "celltypist-lenient/cell",
+      "condition": "all",
+      "n": 24119,
+      "accuracy": 0.7308,
+      "macro_f1": 0.6437,
+      "frac_unassigned_or_other": 0.0401,
+      "accuracy_on_placed": 0.7613
+    },
+    {
+      "method": "celltypist-lenient/cell",
+      "condition": "ctrl",
+      "n": 11862,
+      "accuracy": 0.7285,
+      "macro_f1": 0.6673,
+      "frac_unassigned_or_other": 0.0636,
+      "accuracy_on_placed": 0.7781
+    },
+    {
+      "method": "celltypist-lenient/cell",
+      "condition": "stim",
+      "n": 12257,
+      "accuracy": 0.7329,
+      "macro_f1": 0.6242,
+      "frac_unassigned_or_other": 0.0173,
+      "accuracy_on_placed": 0.7458
+    },
+    {
+      "method": "marker/vote-none",
+      "condition": "all",
+      "n": 24119,
+      "accuracy": 0.865,
+      "macro_f1": 0.5943,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.865
+    },
+    {
+      "method": "marker/vote-none",
+      "condition": "ctrl",
+      "n": 11862,
+      "accuracy": 0.8681,
+      "macro_f1": 0.5909,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.8681
+    },
+    {
+      "method": "marker/vote-none",
+      "condition": "stim",
+      "n": 12257,
+      "accuracy": 0.862,
+      "macro_f1": 0.597,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.862
+    },
+    {
+      "method": "celltypist/vote-none",
+      "condition": "all",
+      "n": 24119,
+      "accuracy": 0.8286,
+      "macro_f1": 0.686,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.8286
+    },
+    {
+      "method": "celltypist/vote-none",
+      "condition": "ctrl",
+      "n": 11862,
+      "accuracy": 0.9307,
+      "macro_f1": 0.7727,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.9307
+    },
+    {
+      "method": "celltypist/vote-none",
+      "condition": "stim",
+      "n": 12257,
+      "accuracy": 0.7297,
+      "macro_f1": 0.588,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.7297
+    },
+    {
+      "method": "marker/vote-harmony",
+      "condition": "all",
+      "n": 24119,
+      "accuracy": 0.8656,
+      "macro_f1": 0.6003,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.8656
+    },
+    {
+      "method": "marker/vote-harmony",
+      "condition": "ctrl",
+      "n": 11862,
+      "accuracy": 0.8678,
+      "macro_f1": 0.5933,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.8678
+    },
+    {
+      "method": "marker/vote-harmony",
+      "condition": "stim",
+      "n": 12257,
+      "accuracy": 0.8634,
+      "macro_f1": 0.6056,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.8634
+    },
+    {
+      "method": "celltypist/vote-harmony",
+      "condition": "all",
+      "n": 24119,
+      "accuracy": 0.7808,
+      "macro_f1": 0.6524,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.7808
+    },
+    {
+      "method": "celltypist/vote-harmony",
+      "condition": "ctrl",
+      "n": 11862,
+      "accuracy": 0.7905,
+      "macro_f1": 0.6648,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.7905
+    },
+    {
+      "method": "celltypist/vote-harmony",
+      "condition": "stim",
+      "n": 12257,
+      "accuracy": 0.7714,
+      "macro_f1": 0.6406,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.7714
+    },
+    {
+      "method": "marker/vote-scvi",
+      "condition": "all",
+      "n": 24119,
+      "accuracy": 0.8533,
+      "macro_f1": 0.6244,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.8533
+    },
+    {
+      "method": "marker/vote-scvi",
+      "condition": "ctrl",
+      "n": 11862,
+      "accuracy": 0.852,
+      "macro_f1": 0.6198,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.852
+    },
+    {
+      "method": "marker/vote-scvi",
+      "condition": "stim",
+      "n": 12257,
+      "accuracy": 0.8545,
+      "macro_f1": 0.6347,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.8545
+    },
+    {
+      "method": "celltypist/vote-scvi",
+      "condition": "all",
+      "n": 24119,
+      "accuracy": 0.7772,
+      "macro_f1": 0.6351,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.7772
+    },
+    {
+      "method": "celltypist/vote-scvi",
+      "condition": "ctrl",
+      "n": 11862,
+      "accuracy": 0.8379,
+      "macro_f1": 0.6754,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.8379
+    },
+    {
+      "method": "celltypist/vote-scvi",
+      "condition": "stim",
+      "n": 12257,
+      "accuracy": 0.7184,
+      "macro_f1": 0.5806,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.7184
+    },
+    {
+      "method": "celltypist-lenient/vote-harmony",
+      "condition": "all",
+      "n": 24119,
+      "accuracy": 0.9268,
+      "macro_f1": 0.7719,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.9268
+    },
+    {
+      "method": "celltypist-lenient/vote-harmony",
+      "condition": "ctrl",
+      "n": 11862,
+      "accuracy": 0.9358,
+      "macro_f1": 0.7836,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.9358
+    },
+    {
+      "method": "celltypist-lenient/vote-harmony",
+      "condition": "stim",
+      "n": 12257,
+      "accuracy": 0.9181,
+      "macro_f1": 0.7614,
+      "frac_unassigned_or_other": 0.0,
+      "accuracy_on_placed": 0.9181
+    }
+  ],
+  "agreement_marker_vs_celltypist": {
+    "per_cell": {
+      "frac_identical": 0.49653799908785606,
+      "cohen_kappa": 0.4061873788606519
+    },
+    "vote_harmony": {
+      "frac_identical": 0.7387951407603963,
+      "cohen_kappa": 0.6496973778200483
+    }
+  },
+  "celltypist": {
+    "model": "Immune_All_Low.pkl",
+    "median_confidence": {
+      "ctrl": 0.5692711233235412,
+      "stim": 0.7431880463305509
+    },
+    "frac_conf_below_0.5": {
+      "ctrl": 0.4440229303658742,
+      "stim": 0.2961572978706046
+    },
+    "n_distinct_raw_labels": 76,
+    "frac_mapped_to_other": {
+      "ctrl": 0.20755353228797843,
+      "stim": 0.19034021375540508
+    }
+  },
+  "environment": {
+    "python": "3.13.7",
+    "scanpy": "1.13.0",
+    "anndata": "0.14.0",
+    "celltypist": "1.7.1",
+    "scikit-learn": "1.9.1"
+  },
+  "runtime_seconds": 55.0
+}
