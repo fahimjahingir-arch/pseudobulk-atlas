@@ -1,6 +1,7 @@
 # Pinned environment used for the results in results/ (Python 3.13.7, Windows 11, CPU only)
 # torch: install the CPU wheel first: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 anndata==0.14.0
+celltypist==1.7.1
 h5py==3.16.0
 harmonypy==0.2.0
 igraph==1.0.0
