@@ -1,0 +1,24 @@
+# M4: per-cell Wilcoxon vs pseudobulk DESeq2 (pydeseq2), with two donor-level null designs.
+# Cell types are the authors' labels (see M3 for why the automatic annotations were not used).
+seed: 0
+paths:
+  clean_h5ad: ${LOCALAPPDATA}/GITHERO/cache/pseudobulk-atlas/kang2018_m1_clean.h5ad
+  results_dir: results/m4
+label_key: author_cell_type
+donor_key: donor
+condition_key: condition
+levels: [stim, ctrl]            # test, reference
+alpha: 0.05
+pseudobulk:
+  min_cells: 10                 # drop donor x condition samples with fewer cells
+  min_donors: 6                 # a cell type needs this many complete donor pairs
+  gene_min_count: 10            # gene kept if >= 10 reads ...
+  gene_min_samples: 3           # ... in >= 3 pseudobulk samples (same gene set for both tests)
+design: "~donor + condition"    # paired: each donor is its own control
+permutation_null:   # (a bare "null:" key is parsed by YAML as None)
+  # between_donor: ctrl cells only, donors split 4 vs 4 into mock groups (unpaired, ~mock).
+  # within_donor: stim/ctrl labels swapped for 4 of 8 donors (paired, ~donor + condition);
+  #   the real IFN-beta effect cancels only in expectation, see the README caveat.
+  designs: [between_donor, within_donor]
+  max_splits: 35                # all C(7,3) = 35 balanced splits for 8 donors
+  n_jobs: 7

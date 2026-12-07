@@ -163,11 +163,89 @@ and is reported separately for that reason.
 ![Confusion](results/m3/confusion_matrices.png)
 ![Recall by condition](results/m3/recall_by_type_condition.png)
 
+## M4 results: per-cell Wilcoxon vs pseudobulk DESeq2 (from `results/m4/`)
+Stim vs ctrl within each author cell type. **Per-cell:** scanpy Wilcoxon rank-sum on
+log-normalised values, with every cell treated as a replicate. **Pseudobulk:** raw UMIs summed
+per donor x condition (samples with < 10 cells dropped), then pydeseq2 with a paired design
+`~ donor + condition`. Both tests use the same genes (>= 10 reads in >= 3 pseudobulk samples).
+Megakaryocytes are skipped because only 4 donors have >= 10 cells in both arms. Runtime is about
+23 min on 7 CPU workers, almost all of it the null runs.
+
+**Real IFN-beta contrast** (genes at FDR < 0.05, `real_summary.csv`):
+
+| cell type | cells | donors | Wilcoxon | pseudobulk | both | Wilcoxon only | Spearman log2FC |
+|---|---|---|---|---|---|---|---|
+| CD14+ Monocytes | 5204 | 8 | 3823 | 2850 | 2650 | 1173 | 0.99 |
+| CD4 T cells | 10325 | 8 | 2242 | 1341 | 1317 | 925 | 0.97 |
+| FCGR3A+ Monocytes | 1534 | 8 | 1789 | 1248 | 1224 | 565 | 0.98 |
+| B cells | 2509 | 8 | 1165 | 728 | 723 | 442 | 0.97 |
+| NK cells | 1965 | 8 | 787 | 508 | 500 | 287 | 0.97 |
+| Dendritic cells | 344 | 6 | 728 | 426 | 419 | 309 | 0.97 |
+| CD8 T cells | 1986 | 8 | 552 | 286 | 283 | 269 | 0.93 |
+
+The two methods agree on fold-change direction and size (Spearman 0.93–0.99), and nearly every
+pseudobulk hit is also a Wilcoxon hit. Wilcoxon calls 34–93% more genes. The null experiments
+below show what those extra calls are worth.
+
+**Donor-level nulls** (`null_summary.csv`). Every balanced split of the donors into two halves
+is run: 35 splits for 8 donors and 10 for the 6 eligible DC donors.
+- *Between-donor:* ctrl cells only, donors split 4 vs 4 into mock groups A and B (`~ mock`).
+  There is no treatment, so every call is a false discovery driven by donor differences.
+- *Within-donor:* stim/ctrl labels swapped for half the donors, keeping the pairing
+  (`~ donor + contrast`). The real effect cancels across donors in the paired analysis.
+  For the pooled per-cell test it cancels only if donors contribute equal cell numbers, so
+  part of the Wilcoxon signal here is leaked real effect. Treat the between-donor null as the
+  clean one.
+
+| null | cell type | Wilcoxon median FD (max) | pseudobulk median FD (max) | Wilcoxon raw p < 0.05 | pseudobulk raw p < 0.05 |
+|---|---|---|---|---|---|
+| between-donor | CD14+ Monocytes | 303 (725) | 0 (19) | 19.5% | 2.8% |
+| between-donor | CD4 T cells | 265 (683) | 0 (40) | 14.7% | 2.1% |
+| between-donor | FCGR3A+ Monocytes | 81 (169) | 0 (7) | 15.2% | 2.7% |
+| between-donor | CD8 T cells | 84 (130) | 0 (15) | 15.0% | 1.7% |
+| between-donor | NK cells | 22 (117) | 0 (3) | 11.6% | 1.9% |
+| between-donor | B cells | 16 (61) | 0 (5) | 9.3% | 1.7% |
+| between-donor | Dendritic cells | 1.5 (13) | 1 (3) | 9.4% | 2.1% |
+| within-donor | CD14+ Monocytes | 642 (1790) | 0 (1) | 23.9% | 0.3% |
+| within-donor | CD4 T cells | 162 (1202) | 0 (0) | 12.9% | 0.9% |
+
+(FD = genes at FDR < 0.05 in a split where none should be. The raw-p columns are the mean
+fraction of genes with p < 0.05; a calibrated test gives 5%.)
+
+Findings:
+- **Pseudoreplication inflates false positives by two orders of magnitude.** With donors as the
+  only difference between groups, the per-cell test reports a median of 265–303 "DE" genes in
+  CD4 T cells and CD14+ monocytes, and at least one false discovery in 100% of splits for six of
+  seven cell types. Its raw p-values fall below 0.05 for 9–20% of genes instead of 5%. The QQ
+  plots show null p-values as small as 1e-100.
+- **More cells make it worse, not better.** Per-cell p-values shrink with the number of cells,
+  while the donor effect they are measuring does not. Inflation broadly tracks cell number
+  (DCs, 157 ctrl cells: median 1.5; CD14+ monocytes and CD4 T, 2,600–5,100: median 265–303),
+  but donor heterogeneity matters too (CD8 T > B cells despite fewer cells). The number of
+  donors, not cells, sets the real sample size.
+- **Pseudobulk DESeq2 is calibrated to slightly conservative.** Its median is 0 false
+  discoveries everywhere, with 1.7–2.8% of raw p < 0.05 under the between-donor null. Under the
+  within-donor null it is very conservative (0.3–0.9%), because the half of donors with flipped
+  labels turns the real response into extra dispersion.
+- **Not perfect:** in 46% of between-donor CD4 T splits, pseudobulk still calls at least one
+  gene (max 40). A 4 vs 4 donor comparison has little information for estimating dispersion,
+  and some splits happen to line up with real donor structure. Per-gene null results were not
+  saved, so which genes recur has not been checked yet.
+- **Consequence for the real contrast:** in CD14+ monocytes the between-donor null alone gives
+  the per-cell test a median of 303 (max 725) calls, so a large share of the 1,173
+  Wilcoxon-only genes cannot be told apart from donor variation. They are not evidence of extra
+  IFN-beta biology.
+
+![Real contrast](results/m4/real_n_sig.png)
+![Null false discoveries](results/m4/null_false_discoveries.png)
+![Null QQ](results/m4/null_qq.png)
+
 ## Layout
 ```
 configs/        YAML configs (one per milestone)
-scripts/        pipeline entry points (run_m1.py, run_m2.py, run_m3.py)
-src/pbatlas/    io (GEO download + loader), qc, preprocess, integrate, metrics, annotate, config
+scripts/        pipeline entry points (run_m1.py ... run_m4.py)
+src/pbatlas/    io (GEO download + loader), qc, preprocess, integrate, metrics, annotate,
+                pseudobulk, de, config
 tests/          pytest unit tests on synthetic data (no download needed)
 results/        metrics (JSON/CSV) and figures produced by the scripts
 ```
@@ -184,6 +262,7 @@ py -3 -m venv .venv
 .venv\Scripts\python scripts\run_m1.py --config configs\m1_qc.yaml
 .venv\Scripts\python scripts\run_m2.py --config configs\m2_integration.yaml
 .venv\Scripts\python scripts\run_m3.py --config configs\m3_annotation.yaml
+.venv\Scripts\python scripts\run_m4.py --config configs\m4_de.yaml
 ```
 macOS/Linux:
 ```bash
@@ -193,10 +272,11 @@ python3 -m venv .venv
 LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/run_m1.py --config configs/m1_qc.yaml
 LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/run_m2.py --config configs/m2_integration.yaml
 LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/run_m3.py --config configs/m3_annotation.yaml
+LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/run_m4.py --config configs/m4_de.yaml
 ```
 Install the CPU build of torch before `requirements.txt`
 (`pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`).
-M1 takes about 90 s, M2 about 5.5 min and M3 about 1 min on a laptop CPU (downloads aside;
+M1 takes about 90 s, M2 about 5.5 min, M3 about 1 min and M4 about 23 min (7 workers) on a laptop CPU (downloads aside;
 M3 needs M2's cached embeddings and fetches the CellTypist model once).
 `run_m2.py --subsample 2000` gives a 1-minute smoke test.
 
@@ -204,7 +284,7 @@ M3 needs M2's cached embeddings and fetches the CellTypist model once).
 - [x] **M1** load, QC (MAD), Scrublet benchmarked against demuxlet, HVG/PCA/UMAP/Leiden
 - [x] **M2** integration benchmark: none vs Harmony vs BBKNN vs scVI with scIB-style metrics
 - [x] **M3** annotation: markers vs CellTypist, per cell and cluster-voted; confusion, per-type recall, confidence under stimulation
-- [ ] **M4** per-cell Wilcoxon vs pseudobulk DESeq2; donor-permutation null for false positives
+- [x] **M4** per-cell Wilcoxon vs pseudobulk DESeq2; between- and within-donor permutation nulls for false positives
 - [ ] **M5** pathway enrichment, REPORT.md
 
 ## License
