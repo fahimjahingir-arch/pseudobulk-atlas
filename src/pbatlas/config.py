@@ -1,4 +1,9 @@
-"""YAML config loading with ${ENV_VAR} and ~ expansion for path fields."""
+"""YAML config loading with ${ENV_VAR} and ~ expansion for the ``paths`` section only.
+
+Expansion is limited to ``paths`` because other values legitimately contain ``~`` or ``$``:
+a model formula such as ``~donor + condition`` would otherwise be rewritten by
+``os.path.expanduser`` into a home-directory path.
+"""
 
 from __future__ import annotations
 
@@ -22,4 +27,6 @@ def _expand(value: Any) -> Any:
 def load_config(path: str | Path) -> dict:
     with open(path, "r", encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh) or {}
-    return _expand(cfg)
+    if "paths" in cfg:
+        cfg["paths"] = _expand(cfg["paths"])
+    return cfg
