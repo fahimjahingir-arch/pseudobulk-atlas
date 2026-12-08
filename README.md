@@ -7,8 +7,9 @@ independent samples.
 
 > Research/education project. Not for clinical use.
 
-**Status:** M1 (load, QC, doublets, embedding), M2 (integration benchmark) and M3 (annotation)
-done. Pseudobulk DE and pathway analysis are next (see Roadmap).
+**Status:** M1 (load, QC, doublets, embedding), M2 (integration benchmark), M3 (annotation), M4
+(per-cell vs pseudobulk DE with donor nulls) and the M5 enrichment analysis are done. REPORT.md is
+next (see Roadmap).
 
 ## Data
 Kang HM *et al.* Multiplexed droplet single-cell RNA-sequencing using natural genetic variation.
@@ -240,12 +241,102 @@ Findings:
 ![Null false discoveries](results/m4/null_false_discoveries.png)
 ![Null QQ](results/m4/null_qq.png)
 
+## M5 results: pathway enrichment on both rankings (from `results/m5/`)
+GSEA preranked (gseapy 1.3.2, 1,000 gene-set permutations, sets of 15–500 tested genes, seed 0)
+within each cell type, on two rankings of the same genes: the **pseudobulk** pydeseq2 Wald
+statistic and the **per-cell** Wilcoxon z-score. Gene sets: MSigDB Hallmark v2024.1 (50 sets) and
+Reactome (2,874 sets, 787–878 testable per cell type), both CC BY 4.0. The files are downloaded
+once and their sha256 is logged in `run_meta.json`. The M4 between-donor null (ctrl cells only, 35
+donor splits per cell type, 10 for DCs) is then run through the full chain:
+DE → ranking → Hallmark GSEA.
+
+**Real IFN-β contrast** (`real_summary.csv`, `real_agreement.csv`):
+
+| cell type | Hallmark FDR < 0.05, pseudobulk / Wilcoxon | IFN-α NES, pseudobulk / Wilcoxon | Reactome FDR < 0.05: both / Wilcoxon only / pseudobulk only | Reactome NES Spearman |
+|---|---|---|---|---|
+| CD14+ Monocytes | 16 / 17 | 2.84 / 3.03 | 62 / 43 / 20 | 0.81 |
+| CD4 T cells | 9 / 9 | 2.78 / 2.62 | 27 / 54 / 19 | 0.95 |
+| FCGR3A+ Monocytes | 11 / 12 | 2.72 / 2.88 | 61 / 21 / 11 | 0.93 |
+| B cells | 7 / 8 | 2.64 / 2.57 | 54 / 18 / 2 | 0.96 |
+| NK cells | 9 / 8 | 2.68 / 2.65 | 53 / 6 / 6 | 0.93 |
+| CD8 T cells | 8 / 8 | 2.69 / 2.55 | 52 / 8 / 4 | 0.94 |
+| Dendritic cells | 4 / 3 | 2.57 / 2.98 | 58 / 11 / 1 | 0.92 |
+
+1. **Both rankings recover the expected biology.** In every cell type, Hallmark IFN-α and IFN-γ
+   response are the top two sets under both rankings (NES 2.46–3.12, FDR < 0.001). Reactome
+   "Interferon alpha/beta signaling" leads the pseudobulk ranking in CD4 T cells and CD14+
+   monocytes. At the Hallmark level the two rankings agree closely (NES Spearman 0.94–0.98).
+2. **The per-cell ranking adds a translation signature that pseudobulk does not support.** In CD4
+   T cells, 54 Reactome sets reach FDR < 0.05 only under the Wilcoxon ranking. Almost all are
+   ribosome/translation sets (peptide chain elongation, NMD, 40S pool, rRNA processing), with
+   NES ≈ −2.8 for Wilcoxon and −1.3 to −1.9 (FDR 0.08–0.46) for pseudobulk. Some broader sets
+   ("Translation", "Signaling by ROBO receptors") flip sign. The same ribosomal genes (RPS27,
+   RPS26, RPL13, RPS18, …) are called by Wilcoxon in 89–100% of the CD4 T *null* splits
+   (`null_gene_recurrence_wilcoxon_top50.csv`). Very highly expressed genes give the per-cell
+   test the most power, so small donor-level shifts in them reach the top of its ranking.
+   Pathways built from them then inherit that artefact.
+
+**Pathway-level donor null** (`null_summary.csv`, `null_term_recurrence.csv`). No treatment, so
+every set called is a false positive *for the stim-vs-ctrl question*:
+
+| cell type | DE genes, median: pseudobulk / Wilcoxon | Hallmark sets FDR < 0.05, median (max): pseudobulk / Wilcoxon | splits with ≥ 1 set: pseudobulk / Wilcoxon |
+|---|---|---|---|
+| CD14+ Monocytes | 0 / 303 | 6 (17) / 5 (13) | 100% / 97% |
+| CD4 T cells | 0 / 265 | 3 (11) / 4 (11) | 91% / 97% |
+| FCGR3A+ Monocytes | 0 / 81 | 2 (13) / 3 (9) | 83% / 71% |
+| B cells | 0 / 16 | 2 (11) / 2 (9) | 80% / 97% |
+| NK cells | 0 / 22 | 1 (3) / 1 (6) | 51% / 71% |
+| CD8 T cells | 0 / 84 | 0 (4) / 1 (4) | 37% / 54% |
+| Dendritic cells | 1 / 1.5 | 1 (4) / 1.5 (5) | 90% / 70% |
+
+3. **Pseudobulk fixes gene-level inflation but not pathway-level inflation.** With the pseudobulk
+   ranking the median number of DE genes under the null is 0 everywhere, yet a median of 0–6
+   Hallmark sets still pass GSEA FDR < 0.05. In CD14+ monocytes the null calls as many sets as
+   the real contrast does (max 17 vs 16 real). The GSEA FDR here is not calibrated for a
+   between-donor comparison, whichever ranking feeds it.
+4. **Why: these donors differ in baseline interferon state.** For each donor's *control*
+   pseudobulk I computed an IFN-α Hallmark score: mean log2 CPM of the set genes minus the mean
+   over all genes (`donor_ifn_baseline.csv`). It spans 0.8–1.7 log2 units across the 8 lupus
+   donors, 29–51% of the median IFN-β effect, and the same donors sit at the extremes in most
+   cell types (1015/1016 high, 107 low). Across null splits, the IFN-α NES tracks how unevenly
+   a split divides baseline IFN state: Spearman 0.68–0.93 for the pseudobulk ranking, 0.56–0.87
+   for Wilcoxon (`null_ifn_vs_donor_baseline.csv`). IFN-α is called in 69% of CD14+ monocyte
+   null splits. So the enrichment is real biology, donor-level interferon heterogeneity (common
+   in lupus), but it has nothing to do with the treatment.
+5. **The fault is in the null hypothesis, not the ranking.** Preranked GSEA permutes *genes*. It
+   asks whether a set is more extreme than random genes in this ranking (a *competitive* test).
+   It does not ask whether the difference would reappear with different donors. Coordinated
+   gene programmes that vary between donors (interferon, TNF/NF-κB, which recur in up to 63% of
+   splits) pass the competitive test easily. The pseudobulk ranking tracks the donor gap
+   *more* faithfully because it measures donor-level differences correctly. A pathway result
+   about a condition needs a null that resamples the unit of replication: permute condition
+   labels across donors (phenotype permutation), or use a self-contained donor-level test on
+   set scores, or use a correlation-adjusted competitive test (CAMERA).
+6. **What pseudobulk still calls under the null is interpretable.** In 35 CD4 T splits, the
+   genes pseudobulk calls more than once include immediate-early and stress genes (NR4A2, ZFP36,
+   RGS1, RGS2, 2 splits each), the ISG IFI44L (3) and AES (4, the most frequent)
+   (`null_gene_recurrence_pseudobulk.csv`).
+   In B cells, HBA1/HBA2/HBB are called in 5 of 35 splits, which points to red-cell
+   contamination in one donor's sample. Sex-linked genes (XIST, RPS4Y1, DDX3Y) do not appear in
+   any pseudobulk null call.
+
+Caveats: NES saturates (≈ 2.5–3) and is not an effect size: real IFN-α NES is only modestly
+above the null NES of the same set (median |NES| 2.4 when called under the CD14+ null). One
+seed, 1,000 permutations, so FDR values of 0 mean < 1/1,000. Reactome sets overlap heavily, so
+the 54 Wilcoxon-only CD4 T sets are a handful of correlated ribosome programmes, not 54
+independent findings. The real-contrast stage took about 35 min (25–65 s per cell type, but
+30 min for CD4 T cells, cause not investigated); the null stage took 17 min on 7 workers.
+
+![Hallmark NES](results/m5/hallmark_nes_heatmap.png)
+![Reactome agreement](results/m5/reactome_nes_scatter.png)
+![Pathway null](results/m5/null_pathway_calls.png)
+
 ## Layout
 ```
 configs/        YAML configs (one per milestone)
-scripts/        pipeline entry points (run_m1.py ... run_m4.py)
+scripts/        pipeline entry points (run_m1.py ... run_m5.py, m5_donor_ifn_baseline.py)
 src/pbatlas/    io (GEO download + loader), qc, preprocess, integrate, metrics, annotate,
-                pseudobulk, de, config
+                pseudobulk, de, enrich, config
 tests/          pytest unit tests on synthetic data (no download needed)
 results/        metrics (JSON/CSV) and figures produced by the scripts
 ```
@@ -263,6 +354,8 @@ py -3 -m venv .venv
 .venv\Scripts\python scripts\run_m2.py --config configs\m2_integration.yaml
 .venv\Scripts\python scripts\run_m3.py --config configs\m3_annotation.yaml
 .venv\Scripts\python scripts\run_m4.py --config configs\m4_de.yaml
+.venv\Scripts\python scripts\run_m5.py --config configs\m5_enrichment.yaml
+.venv\Scripts\python scripts\m5_donor_ifn_baseline.py --config configs\m5_enrichment.yaml
 ```
 macOS/Linux:
 ```bash
@@ -273,19 +366,23 @@ LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/run_m1.py --config co
 LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/run_m2.py --config configs/m2_integration.yaml
 LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/run_m3.py --config configs/m3_annotation.yaml
 LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/run_m4.py --config configs/m4_de.yaml
+LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/run_m5.py --config configs/m5_enrichment.yaml
+LOCALAPPDATA="$HOME/.local/share" .venv/bin/python scripts/m5_donor_ifn_baseline.py --config configs/m5_enrichment.yaml
 ```
 Install the CPU build of torch before `requirements.txt`
 (`pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`).
-M1 takes about 90 s, M2 about 5.5 min, M3 about 1 min and M4 about 23 min (7 workers) on a laptop CPU (downloads aside;
+M1 takes about 90 s, M2 about 5.5 min, M3 about 1 min, M4 about 23 min and M5 about 50 min (7 workers) on a laptop CPU (downloads aside;
 M3 needs M2's cached embeddings and fetches the CellTypist model once).
-`run_m2.py --subsample 2000` gives a 1-minute smoke test.
+`run_m2.py --subsample 2000` gives a 1-minute smoke test. `run_m5.py --null-only` reuses the saved
+real-contrast results and reruns only the donor null.
 
 ## Roadmap
 - [x] **M1** load, QC (MAD), Scrublet benchmarked against demuxlet, HVG/PCA/UMAP/Leiden
 - [x] **M2** integration benchmark: none vs Harmony vs BBKNN vs scVI with scIB-style metrics
 - [x] **M3** annotation: markers vs CellTypist, per cell and cluster-voted; confusion, per-type recall, confidence under stimulation
 - [x] **M4** per-cell Wilcoxon vs pseudobulk DESeq2; between- and within-donor permutation nulls for false positives
-- [ ] **M5** pathway enrichment, REPORT.md
+- [x] **M5a** GSEA preranked (Hallmark, Reactome) on both rankings; pathway-level donor null; baseline-IFN check
+- [ ] **M5b** donor-level (phenotype-permutation) pathway test, REPORT.md
 
 ## License
 MIT. See `LICENSE`.
