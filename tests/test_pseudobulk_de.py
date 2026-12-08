@@ -131,7 +131,7 @@ def test_wilcoxon_inflates_under_donor_null():
     ctrl = a[a.obs["condition"] == "ctrl"].copy()
     ctrl.obs["mock"] = mock_condition(ctrl.obs, "donor", ["d0", "d1", "d2"]).to_numpy()
     wx = wilcoxon_de(ctrl, "mock", "A", "B")
-    assert list(wx.columns) == ["log2fc", "pval", "padj"]
+    assert list(wx.columns) == ["log2fc", "stat", "pval", "padj"]
     c2, m2 = aggregate_counts(ctrl, ["donor", "mock"], min_cells=10)
     pb = deseq2_de(c2, m2, "~mock", "mock", "A", "B", n_cpus=1)
     assert n_significant(wx) > 5 * max(n_significant(pb), 1)

@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 import scanpy as sc
 
-DE_COLUMNS = ["log2fc", "pval", "padj"]
+DE_COLUMNS = ["log2fc", "stat", "pval", "padj"]
 
 
 def wilcoxon_de(adata, condition_key: str, test: str, ref: str,
@@ -25,7 +25,7 @@ def wilcoxon_de(adata, condition_key: str, test: str, ref: str,
     """Cell-level Wilcoxon rank-sum test of ``test`` vs ``ref`` on log-normalised ``adata.X``.
 
     Returns a gene-indexed frame with ``log2fc`` (scanpy's estimate from the log1p means),
-    ``pval`` and Benjamini–Hochberg ``padj``.
+    ``stat`` (the rank-sum z-score), ``pval`` and Benjamini–Hochberg ``padj``.
     """
     sub = adata[adata.obs[condition_key].isin([test, ref])]
     if genes is not None:
@@ -41,7 +41,8 @@ def wilcoxon_de(adata, condition_key: str, test: str, ref: str,
                                 method="wilcoxon", tie_correct=True, n_genes=sub.n_vars,
                                 key_added="_wx")
     df = sc.get.rank_genes_groups_df(sub, group=test, key="_wx").set_index("names")
-    out = df.rename(columns={"logfoldchanges": "log2fc", "pvals": "pval", "pvals_adj": "padj"})
+    out = df.rename(columns={"logfoldchanges": "log2fc", "scores": "stat", "pvals": "pval",
+                            "pvals_adj": "padj"})
     return out[DE_COLUMNS].reindex(sub.var_names)
 
 
@@ -49,6 +50,7 @@ def deseq2_de(counts: pd.DataFrame, meta: pd.DataFrame, design: str, factor: str
               test: str, ref: str, n_cpus: int = 4) -> pd.DataFrame:
     """pydeseq2 Wald test for ``factor``: ``test`` vs ``ref`` under ``design``.
 
+    ``stat`` is the Wald statistic (log2 fold change / its standard error).
     ``padj`` is NaN where DESeq2's independent filtering or Cook's-distance outlier handling
     removed the gene; callers should treat NaN as "not significant".
     """

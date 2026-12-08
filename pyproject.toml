@@ -34,6 +34,8 @@ integration = ["harmonypy>=0.2,<1", "scvi-tools>=1.3", "torch"]
 annotation = ["celltypist>=1.6"]
 # M4 pseudobulk differential expression
 de = ["pydeseq2>=0.7", "joblib"]
+# M5 pathway enrichment (GSEA preranked)
+enrichment = ["gseapy>=1.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
