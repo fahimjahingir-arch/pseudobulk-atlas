@@ -1,0 +1,29 @@
+cell_type,method,collection,n_cells,n_fdr_lt_0.25,n_fdr_lt_0.05,n_sets,top_term,interferon_alpha_response_nes,interferon_alpha_response_fdr,interferon_alpha_response_rank,interferon_gamma_response_nes,interferon_gamma_response_fdr,interferon_gamma_response_rank
+B cells,wilcoxon,hallmark,2509,11,8,41,HALLMARK_INTERFERON_ALPHA_RESPONSE,2.570732468121965,0.0,1.0,2.520363477183832,0.0,2.0
+B cells,wilcoxon,reactome,2509,104,72,620,Interferon alpha/beta signaling,,,,,,
+B cells,pseudobulk_deseq2,hallmark,2509,13,7,41,HALLMARK_INTERFERON_ALPHA_RESPONSE,2.6430367725360573,0.0,1.0,2.5856425844404933,0.0,2.0
+B cells,pseudobulk_deseq2,reactome,2509,104,56,620,Interferon alpha/beta signaling,,,,,,
+CD14+ Monocytes,wilcoxon,hallmark,5204,21,17,44,HALLMARK_INTERFERON_GAMMA_RESPONSE,3.0261624629800945,0.0,2.0,3.116292888257142,0.0,1.0
+CD14+ Monocytes,wilcoxon,reactome,5204,360,105,787,Interferon alpha/beta signaling,,,,,,
+CD14+ Monocytes,pseudobulk_deseq2,hallmark,5204,19,16,44,HALLMARK_INTERFERON_ALPHA_RESPONSE,2.8421492526612906,0.0,1.0,2.7983441219560965,0.0,2.0
+CD14+ Monocytes,pseudobulk_deseq2,reactome,5204,187,82,787,Interferon alpha/beta signaling,,,,,,
+CD4 T cells,wilcoxon,hallmark,10325,13,9,45,HALLMARK_INTERFERON_GAMMA_RESPONSE,2.6199418782200166,0.0,2.0,2.684949089717349,0.0,1.0
+CD4 T cells,wilcoxon,reactome,10325,112,81,878,Interferon alpha/beta signaling,,,,,,
+CD4 T cells,pseudobulk_deseq2,hallmark,10325,13,9,45,HALLMARK_INTERFERON_ALPHA_RESPONSE,2.775890433928162,0.0,1.0,2.7302397330663735,0.0,2.0
+CD4 T cells,pseudobulk_deseq2,reactome,10325,238,46,878,Interferon alpha/beta signaling,,,,,,
+CD8 T cells,wilcoxon,hallmark,1986,11,8,38,HALLMARK_INTERFERON_GAMMA_RESPONSE,2.548880773936674,0.0,2.0,2.644540743020621,0.0,1.0
+CD8 T cells,wilcoxon,reactome,1986,76,60,521,Interferon alpha/beta signaling,,,,,,
+CD8 T cells,pseudobulk_deseq2,hallmark,1986,13,8,38,HALLMARK_INTERFERON_GAMMA_RESPONSE,2.6929181976409096,0.0,2.0,2.711076101104576,0.0,1.0
+CD8 T cells,pseudobulk_deseq2,reactome,1986,79,56,521,Interferon alpha/beta signaling,,,,,,
+Dendritic cells,wilcoxon,hallmark,344,18,3,37,HALLMARK_INTERFERON_ALPHA_RESPONSE,2.976494290606372,0.0,1.0,2.883822492217335,0.0,2.0
+Dendritic cells,wilcoxon,reactome,344,94,69,390,Interferon alpha/beta signaling,,,,,,
+Dendritic cells,pseudobulk_deseq2,hallmark,344,14,4,37,HALLMARK_INTERFERON_ALPHA_RESPONSE,2.5708464245883387,0.0,1.0,2.4589819168402465,0.0,2.0
+Dendritic cells,pseudobulk_deseq2,reactome,344,85,59,390,Interferon alpha/beta signaling,,,,,,
+FCGR3A+ Monocytes,wilcoxon,hallmark,1534,21,12,41,HALLMARK_INTERFERON_GAMMA_RESPONSE,2.8840581148528077,0.0,2.0,2.9417197017146237,0.0,1.0
+FCGR3A+ Monocytes,wilcoxon,reactome,1534,142,82,586,Interferon alpha/beta signaling,,,,,,
+FCGR3A+ Monocytes,pseudobulk_deseq2,hallmark,1534,18,11,41,HALLMARK_INTERFERON_ALPHA_RESPONSE,2.721034009164834,0.0,1.0,2.712015809675538,0.0,2.0
+FCGR3A+ Monocytes,pseudobulk_deseq2,reactome,1534,140,72,586,Interferon alpha/beta signaling,,,,,,
+NK cells,wilcoxon,hallmark,1965,14,8,37,HALLMARK_INTERFERON_GAMMA_RESPONSE,2.651515986302215,0.0,2.0,2.68310297887552,0.0,1.0
+NK cells,wilcoxon,reactome,1965,73,59,535,Interferon alpha/beta signaling,,,,,,
+NK cells,pseudobulk_deseq2,hallmark,1965,14,9,37,HALLMARK_INTERFERON_ALPHA_RESPONSE,2.6843396447641865,0.0,1.0,2.683604694872961,0.0,2.0
+NK cells,pseudobulk_deseq2,reactome,1965,75,59,535,Interferon alpha/beta signaling,,,,,,

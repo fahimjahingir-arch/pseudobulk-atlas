@@ -1,0 +1,15 @@
+cell_type,method,n_splits,spearman_gap_vs_nes,frac_splits_ifna_fdr_0.05,median_abs_gap_when_called,median_abs_gap_when_not
+B cells,pseudobulk_deseq2,35,0.8325,0.3143,0.3892,0.1123
+B cells,wilcoxon,35,0.7319,0.6571,0.2543,0.1114
+CD14+ Monocytes,pseudobulk_deseq2,35,0.9325,0.6857,0.294,0.0777
+CD14+ Monocytes,wilcoxon,35,0.8742,0.5714,0.3126,0.1149
+CD4 T cells,pseudobulk_deseq2,35,0.7826,0.3714,0.2206,0.1268
+CD4 T cells,wilcoxon,35,0.5574,0.5714,0.1726,0.1543
+CD8 T cells,pseudobulk_deseq2,35,0.8476,0.1429,0.5763,0.1982
+CD8 T cells,wilcoxon,35,0.7431,0.1714,0.5517,0.1955
+Dendritic cells,pseudobulk_deseq2,10,0.8788,0.3,0.7169,0.332
+Dendritic cells,wilcoxon,10,0.697,0.2,0.5102,0.333
+FCGR3A+ Monocytes,pseudobulk_deseq2,35,0.7874,0.4571,0.4014,0.1823
+FCGR3A+ Monocytes,wilcoxon,35,0.763,0.5429,0.3825,0.1833
+NK cells,pseudobulk_deseq2,35,0.6804,0.3429,0.3609,0.1252
+NK cells,wilcoxon,35,0.5678,0.4286,0.3601,0.1244

@@ -1,0 +1,29 @@
+# M5: GSEA preranked on the M4 DE statistics (pydeseq2 Wald stat vs per-cell Wilcoxon z),
+# plus a pathway-level between-donor null. DE settings (cell types, filters, design) come from M4.
+seed: 0
+de_config: configs/m4_de.yaml
+paths:
+  clean_h5ad: ${LOCALAPPDATA}/GITHERO/cache/pseudobulk-atlas/kang2018_m1_clean.h5ad
+  geneset_dir: ${LOCALAPPDATA}/GITHERO/data/pseudobulk-atlas/genesets
+  results_dir: results/m5
+gene_sets:
+  # MSigDB Hallmark v2024.1 (CC BY 4.0) and Reactome (CC BY 4.0). Downloaded once, sha256 logged.
+  hallmark:
+    url: https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2024.1.Hs/h.all.v2024.1.Hs.symbols.gmt
+    file: h.all.v2024.1.Hs.symbols.gmt
+  reactome:
+    url: https://reactome.org/download/current/ReactomePathways.gmt.zip
+    file: ReactomePathways.gmt.zip
+prerank:
+  permutations: 1000
+  min_size: 15
+  max_size: 500
+  weight: 1.0          # classic weighted GSEA (p = 1)
+  threads: 7
+fdr: [0.25, 0.05]      # 0.25 is GSEA's exploratory default; 0.05 is the stricter cut
+focus_terms: [HALLMARK_INTERFERON_ALPHA_RESPONSE, HALLMARK_INTERFERON_GAMMA_RESPONSE]
+permutation_null:   # not "null:", which YAML parses as a None key
+  design: between_donor   # ctrl cells only, donors split 4 vs 4 into mock groups (see M4)
+  collection: hallmark    # Reactome is too large to permute for every split on a CPU
+  max_splits: 35
+  n_jobs: 7

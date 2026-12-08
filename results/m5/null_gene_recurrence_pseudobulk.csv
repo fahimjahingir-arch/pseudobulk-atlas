@@ -1,0 +1,262 @@
+cell_type,method,gene,n_splits_padj_0_05,frac_splits
+B cells,pseudobulk_deseq2,HBA1,5,0.14285714285714285
+B cells,pseudobulk_deseq2,HBA2,5,0.14285714285714285
+B cells,pseudobulk_deseq2,HBB,5,0.14285714285714285
+B cells,pseudobulk_deseq2,CCL4,1,0.02857142857142857
+B cells,pseudobulk_deseq2,EIF5A,1,0.02857142857142857
+B cells,pseudobulk_deseq2,HLA-C,1,0.02857142857142857
+B cells,pseudobulk_deseq2,MMP7,1,0.02857142857142857
+B cells,pseudobulk_deseq2,TCL1A,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,ALOX5AP,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,APOBEC3A,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,C15orf48,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,CCL2,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,CCL3,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,CCL4,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,CCL7,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,CCL8,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,CLEC4E,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,CXCL11,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,CYP27A1,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,HBA1,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,HBA2,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,HBB,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,HLA-DRB5,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,HPSE,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,IDO1,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,IFI44,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,IFI44L,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,IFI6,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,IFIH1,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,IFIT1,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,IFIT3,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,IFITM3,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,IL1B,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,ISG15,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,LGALS2,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,LY6E,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,MANF,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,MNDA,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,MT2A,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,MX1,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,MX2,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,NMB,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,NOTCH2NL,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,OAS1,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,PLEK2,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,PTGIR,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,RGS1,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,RSAD2,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,SAMD9,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,SDS,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,SERPINB9,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,SLC11A1,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,SLC39A8,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,SPP1,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,TNFAIP6,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,TNFSF10,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,TNFSF8,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,VASH1,1,0.02857142857142857
+CD14+ Monocytes,pseudobulk_deseq2,XAF1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,AES,4,0.11428571428571428
+CD4 T cells,pseudobulk_deseq2,ANXA2R,3,0.08571428571428572
+CD4 T cells,pseudobulk_deseq2,CD27,3,0.08571428571428572
+CD4 T cells,pseudobulk_deseq2,IFI44L,3,0.08571428571428572
+CD4 T cells,pseudobulk_deseq2,CCL5,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,CLDND1,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,DUSP10,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,FYB,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,MYC,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,NR4A2,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,RGS1,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,RGS2,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,RPS28,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,SRGN,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,SRSF7,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,ZFP36,2,0.05714285714285714
+CD4 T cells,pseudobulk_deseq2,ALOX5AP,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,ANXA6,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,BHLHE40,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,CCR7,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,CD3G,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,CD48,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,CD69,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,CD7,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,CD8A,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,CD8B,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,CLIC1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,CMTM7,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,CORO1A,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,CREM,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,DDIT4,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,DNAJC15,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,DUSP2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,DUSP4,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,DYNLL1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,EEF1B2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,EIF5A,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,EMD,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,FAM118A,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,FAM129A,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,FAM184B,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,FAM46C,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,FTH1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,GAPDH,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,GATA3,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,GBP4,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,GPR137B,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,GPR183,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,GTF3A,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,GZMK,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,GZMM,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,H2AFV,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,H3F3B,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,HLA-C,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,HLA-DPB1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,HLA-DQB1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,HSPB1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,HSPH1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,IFIT3,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,ISG15,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,KLF2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,KLF6,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,KPNA2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,LBH,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,LEF1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,LGALS3,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,LIMD2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,LINC00152,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,LINC00861,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,LMNA,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,LSP1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,NGFRAP1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,NR3C1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,NUCB2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,OASL,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,PASK,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,PHLDA1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,PLP2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,PMAIP1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,PSMD5-AS1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,PTGER4,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RAC2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RGS10,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RILPL2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RNASET2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RP11-291B21.2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPL10A,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPL18,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPL21,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPL22,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPL27,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPL3,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPL5,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPL7,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPL9,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPS13,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPS14,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPS23,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPS27A,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPS3A,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPS6,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,RPS8,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,S100A11,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,SAT1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,SELK,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,SELL,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,SOCS3,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,SRSF2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,SUN2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,TIGIT,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,TIMP1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,TMSB10,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,TNFRSF18,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,TNFRSF4,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,TOMM7,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,TRAT1,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,TSHZ2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,UCP2,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,YIPF5,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,YPEL5,1,0.02857142857142857
+CD4 T cells,pseudobulk_deseq2,ZNF331,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,HBA2,5,0.14285714285714285
+CD8 T cells,pseudobulk_deseq2,HBB,5,0.14285714285714285
+CD8 T cells,pseudobulk_deseq2,HBA1,4,0.11428571428571428
+CD8 T cells,pseudobulk_deseq2,GZMB,3,0.08571428571428572
+CD8 T cells,pseudobulk_deseq2,DUSP2,2,0.05714285714285714
+CD8 T cells,pseudobulk_deseq2,CCL4,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,CCL5,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,CD52,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,CXCR4,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,FGFBP2,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,FTH1,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,GNLY,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,GZMH,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,H2AFZ,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,HNRNPDL,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,LSP1,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,NKG7,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,PABPC1,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,RPL13,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,RPLP1,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,RPS26,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,TMSB10,1,0.02857142857142857
+CD8 T cells,pseudobulk_deseq2,TYROBP,1,0.02857142857142857
+Dendritic cells,pseudobulk_deseq2,BIRC3,1,0.1
+Dendritic cells,pseudobulk_deseq2,GZMB,1,0.1
+Dendritic cells,pseudobulk_deseq2,IDO1,1,0.1
+Dendritic cells,pseudobulk_deseq2,IGJ,1,0.1
+Dendritic cells,pseudobulk_deseq2,IL1B,1,0.1
+Dendritic cells,pseudobulk_deseq2,IL1R2,1,0.1
+Dendritic cells,pseudobulk_deseq2,IL8,1,0.1
+Dendritic cells,pseudobulk_deseq2,LYZ,1,0.1
+Dendritic cells,pseudobulk_deseq2,PLAUR,1,0.1
+Dendritic cells,pseudobulk_deseq2,TSPAN13,1,0.1
+FCGR3A+ Monocytes,pseudobulk_deseq2,TMEM176B,3,0.08571428571428572
+FCGR3A+ Monocytes,pseudobulk_deseq2,IL8,2,0.05714285714285714
+FCGR3A+ Monocytes,pseudobulk_deseq2,TMEM176A,2,0.05714285714285714
+FCGR3A+ Monocytes,pseudobulk_deseq2,APOBEC3A,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,CCL3,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,CCL4,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,CD14,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,CD83,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,CEBPD,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,CST3,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,CTSC,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,CXCL10,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,CXCL2,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,CXCL3,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,CXCR4,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,EIF5A,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,FAM26F,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,GPR183,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,IFI6,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,IL1B,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,IL1RN,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,ISG15,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,ISG20,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,LACC1,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,LGMN,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,LY6E,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,MNDA,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,MT2A,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,MX1,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,PHLDA1,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,PPM1N,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,S100A8,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,S100A9,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,TALDO1,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,TESC,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,TXN,1,0.02857142857142857
+FCGR3A+ Monocytes,pseudobulk_deseq2,XAF1,1,0.02857142857142857
+NK cells,pseudobulk_deseq2,LY6E,3,0.08571428571428572
+NK cells,pseudobulk_deseq2,HLA-DPB1,2,0.05714285714285714
+NK cells,pseudobulk_deseq2,CCL3,1,0.02857142857142857
+NK cells,pseudobulk_deseq2,CCL5,1,0.02857142857142857
+NK cells,pseudobulk_deseq2,CD3D,1,0.02857142857142857
+NK cells,pseudobulk_deseq2,EIF5A,1,0.02857142857142857
+NK cells,pseudobulk_deseq2,FTH1,1,0.02857142857142857
+NK cells,pseudobulk_deseq2,GNLY,1,0.02857142857142857
+NK cells,pseudobulk_deseq2,GZMH,1,0.02857142857142857
+NK cells,pseudobulk_deseq2,IFI6,1,0.02857142857142857
+NK cells,pseudobulk_deseq2,LGALS3,1,0.02857142857142857

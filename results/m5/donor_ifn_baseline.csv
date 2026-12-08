@@ -1,0 +1,8 @@
+cell_type,n_donors,n_set_genes_tested,ctrl_score_min,ctrl_score_max,ctrl_score_range,ctrl_score_sd,stim_minus_ctrl_median,stim_minus_ctrl_min,ctrl_range_over_median_effect,ctrl_high_donor,ctrl_low_donor
+B cells,8,76,-1.5461,-0.5149,1.0312,0.3849,3.3179,2.7697,0.3108,1015,107
+CD14+ Monocytes,8,90,-0.4857,0.6902,1.1759,0.4334,3.4865,2.577,0.3373,1016,107
+CD4 T cells,8,85,-0.4701,0.3354,0.8055,0.2793,2.7319,2.5092,0.2949,1015,107
+CD8 T cells,8,63,-1.7163,-0.3642,1.352,0.5166,3.054,2.4017,0.4427,1256,1488
+Dendritic cells,6,63,-2.8431,-1.1641,1.6791,0.6416,3.8785,3.1279,0.4329,1016,101
+FCGR3A+ Monocytes,8,85,-0.965,0.4002,1.3652,0.4359,2.6513,1.8986,0.5149,1016,107
+NK cells,8,66,-1.2233,-0.0355,1.1878,0.4389,2.6902,2.1655,0.4415,1015,107
