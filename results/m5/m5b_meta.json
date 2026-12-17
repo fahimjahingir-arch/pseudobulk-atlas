@@ -1,0 +1,8 @@
+{
+  "question": "Does the interferon response survive when donors, not cells, are the unit?",
+  "collection": "hallmark",
+  "fdr": 0.25,
+  "n_cell_types": 7,
+  "seconds": 4.8,
+  "caveat": "set_score is relative to the all-gene mean, so a real response induces a small opposite shift in unrelated sets that is detectable at this n. Rank by median difference, not by FDR."
+}

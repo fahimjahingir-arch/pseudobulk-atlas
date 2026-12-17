@@ -7,9 +7,25 @@ independent samples.
 
 > Research/education project. Not for clinical use.
 
-**Status:** M1 (load, QC, doublets, embedding), M2 (integration benchmark), M3 (annotation), M4
-(per-cell vs pseudobulk DE with donor nulls) and the M5 enrichment analysis are done. REPORT.md is
-next (see Roadmap).
+**Status: complete.** M1 (load, QC, doublets, embedding), M2 (integration benchmark), M3
+(annotation), M4 (per-cell vs pseudobulk DE with donor nulls), M5 (pathway enrichment) and M5b
+(donor-level paired test) are done. Full write-up: [`REPORT.md`](REPORT.md).
+
+**The result in one table.** On nulls where the two groups differ in nothing by construction:
+
+| null design | method | median false discoveries | max | splits with ≥ 1 |
+|---|---|---|---|---|
+| within donor | cell-level Wilcoxon | **162** | 559 | 100% |
+| within donor | pseudobulk DESeq2 | **0** | 0 | **0%** |
+| between donor | cell-level Wilcoxon | 81 | 130 | 100% |
+| between donor | pseudobulk DESeq2 | 0 | 7 | 31% |
+
+The two tests agree at Spearman 0.97 on log2 fold change when there *is* an effect. They disagree
+about what counts as a replicate: 24,119 cells from 8 donors are 8 independent observations.
+
+The interferon response survives the strictest available test — a paired donor-level comparison
+across all 7 cell types, 6 to 8 of 8 donors moving the same way in each
+([`docs/M5B_DONOR_LEVEL.md`](docs/M5B_DONOR_LEVEL.md)).
 
 ## Data
 Kang HM *et al.* Multiplexed droplet single-cell RNA-sequencing using natural genetic variation.
@@ -382,7 +398,7 @@ real-contrast results and reruns only the donor null.
 - [x] **M3** annotation: markers vs CellTypist, per cell and cluster-voted; confusion, per-type recall, confidence under stimulation
 - [x] **M4** per-cell Wilcoxon vs pseudobulk DESeq2; between- and within-donor permutation nulls for false positives
 - [x] **M5a** GSEA preranked (Hallmark, Reactome) on both rankings; pathway-level donor null; baseline-IFN check
-- [ ] **M5b** donor-level (phenotype-permutation) pathway test, REPORT.md
+- [x] **M5b** donor-level paired pathway test, REPORT.md, CI
 
 ## License
 MIT. See `LICENSE`.

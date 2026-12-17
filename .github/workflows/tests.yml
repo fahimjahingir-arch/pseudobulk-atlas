@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      # The milestone scripts are not run here: they need the 77 MB cached AnnData and the
+      # MSigDB gene sets, neither of which is committed. What CI covers is the library the
+      # scripts are built from - QC thresholds, pseudobulk aggregation, the DE and enrichment
+      # bookkeeping, the integration metrics - on synthetic fixtures.
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
