@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.13"
           cache: pip
       # The milestone scripts are not run here: they need the 77 MB cached AnnData and the
       # MSigDB gene sets, neither of which is committed. What CI covers is the library the
