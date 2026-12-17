@@ -12,7 +12,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "fahimjahingir-arch" }]
 requires-python = ">=3.11"
 dependencies = [
-  "scanpy>=1.10",
+  "scanpy~=1.13.0",
   "anndata>=0.10",
   "numpy",
   "pandas",
@@ -27,7 +27,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "pydeseq2>=0.7", "gseapy>=1.1", "joblib"]
 # M2 integration benchmark. harmonypy<1 is pure Python (2.x needs a C++ compiler to build).
 # BBKNN is re-implemented in pbatlas.integrate: the bbknn package hard-imports annoy,
 # which has no Windows/Python 3.13 wheel.
